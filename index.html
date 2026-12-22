@@ -1,4 +1,3 @@
-<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -262,22 +261,70 @@
       background: var(--surface); border-bottom-left-radius: 5px;
     }
 
-    /* Rich Roleplay Markdown */
-    .md p { margin: 0 0 8px; }
-    .md p:last-child { margin-bottom: 0; }
-    .md .rp-action { font-style: italic; color: #b9ab94; }
-    .md .rp-dialogue { color: #f8f2e7; font-weight: 450; }
-    .md strong { color: var(--text); font-weight: 600; }
+    /* Rich Roleplay & Editorial Markdown */
+    .md { --md-h: var(--accent); --md-code-fg: var(--ok); --md-tag: var(--warn); }
+    .md > :first-child { margin-top: 0; }
+    .md > :last-child { margin-bottom: 0; }
+    .md p { margin: 0 0 9px; }
+    .md h1, .md h2, .md h3, .md h4 {
+      color: var(--md-h); font-weight: 700; line-height: 1.25; margin: 14px 0 6px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .md h1 { font-size: 18px; padding-bottom: 4px; border-bottom: 1px solid var(--accent-border); }
+    .md h2 { font-size: 16px; }
+    .md h3 { font-size: 14.5px; color: var(--text); }
+    .md h3::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+    .md ul, .md ol { margin: 6px 0 10px; padding-left: 20px; }
+    .md li { margin: 3px 0; }
+    .md li::marker { color: var(--accent); font-weight: 700; }
+    .md hr {
+      border: none; height: 1px; margin: 12px 0;
+      background: linear-gradient(90deg, transparent, var(--accent-border), transparent);
+    }
+    .md del { color: var(--text-3); text-decoration-color: var(--danger); }
+    .md .rp-action { font-style: italic; color: var(--text-2); }
+    .md .rp-dialogue { color: var(--text); font-weight: 500; }
+    .md .rp-ooc {
+      font-size: 12.5px; color: var(--md-tag); background: var(--warn-soft);
+      padding: 1px 6px; border-radius: 6px;
+    }
+    .md strong { color: var(--text); font-weight: 700; }
     .md blockquote {
-      margin: 8px 0; padding: 6px 12px; border-left: 2px solid var(--accent);
-      background: var(--accent-soft); color: var(--text-2); border-radius: 0 8px 8px 0;
+      margin: 8px 0; padding: 7px 12px; border-left: 3px solid var(--accent);
+      background: var(--accent-soft); color: var(--text-2); border-radius: 0 10px 10px 0;
     }
+    .md .code-box {
+      margin: 8px 0; border-radius: 12px; overflow: hidden;
+      border: 1px solid var(--border); background: var(--code-bg);
+    }
+    .md .code-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 5px 10px; font-size: 11px; font-weight: 600;
+      color: var(--accent); background: var(--surface-2); border-bottom: 1px solid var(--border);
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .md .code-copy {
+      font-size: 11px; font-weight: 600; color: var(--text-2);
+      padding: 2px 8px; border-radius: 6px; background: var(--surface-3);
+    }
+    .md .code-copy:active { color: var(--text); }
     .md pre {
-      margin: 8px 0; padding: 10px 12px; background: var(--code-bg); border: 1px solid var(--border);
-      border-radius: 8px; overflow-x: auto; font-family: var(--font-mono); font-size: 12.5px;
+      margin: 0; padding: 10px 12px; background: transparent; border: none;
+      overflow-x: auto; font-family: var(--font-mono); font-size: 12.5px; color: var(--md-code-fg);
     }
-    .md code { font-family: var(--font-mono); font-size: 12.5px; background: var(--surface-3); padding: 1px 5px; border-radius: 4px; }
-    .md pre code { background: none; padding: 0; }
+    .md code {
+      font-family: var(--font-mono); font-size: 12.5px;
+      color: var(--md-code-fg); background: var(--surface-3); padding: 1px 6px; border-radius: 5px;
+    }
+    .md pre code { background: none; padding: 0; color: inherit; }
+    .msg-user .md { --md-h: var(--me-soft); --md-code-fg: var(--me-text); --md-tag: var(--me-soft); }
+    .msg-user .md h1 { border-bottom-color: rgba(255,255,255,0.28); }
+    .msg-user .md h3::before { background: var(--me-soft); }
+    .msg-user .md li::marker { color: var(--me-soft); }
+    .msg-user .md hr { background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent); }
+    .msg-user .md .rp-ooc { background: rgba(255,255,255,0.14); }
+    .msg-user .md .code-box { background: rgba(0,0,0,0.28); border-color: rgba(255,255,255,0.14); }
+    .msg-user .md .code-head { background: rgba(0,0,0,0.22); color: var(--me-soft); border-bottom-color: rgba(255,255,255,0.12); }
 
     .msg-footer {
       display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin-top: 5px; padding: 0 2px;
@@ -362,7 +409,7 @@
       -webkit-overflow-scrolling: touch;
     }
 
-    /* Tabs inside modals */
+    /* Tabs inside modals & Settings top tab strip */
     .seg-tabs {
       display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px;
       border-bottom: 1px solid var(--border);
@@ -372,6 +419,24 @@
       color: var(--text-2); border: 1px solid var(--border); background: var(--surface-2);
     }
     .seg-tab.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+    .settings-tabs {
+      position: sticky; top: -14px; z-index: 6;
+      display: flex; gap: 6px; overflow-x: auto;
+      margin: -14px -16px 16px; padding: 10px 16px;
+      background: var(--bar); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      scrollbar-width: none;
+    }
+    .settings-tabs::-webkit-scrollbar { display: none; }
+    .settings-tab {
+      flex-shrink: 0; position: relative; padding: 8px 13px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; color: var(--text-2);
+      background: var(--surface-2); transition: all 0.18s;
+    }
+    .settings-tab.active {
+      background: var(--accent); color: var(--on-accent);
+    }
 
     /* Progress bar for tokens */
     .progress-bar {
@@ -395,7 +460,7 @@
     .kv-grid .k { color: var(--text-3); }
     .kv-grid .v { color: var(--text); word-break: break-word; }
     .diff-box { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-family: var(--font-mono); font-size: 12px; white-space: pre-wrap; word-break: break-word; margin-top: 6px; }
-  
+
     /* ===== Flat theme layer ===== */
     h1, h2, h3, .serif { letter-spacing: -0.015em; font-weight: 700; }
     label { text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 600; }
@@ -432,8 +497,6 @@
     .msg-bubble { border: 1px solid var(--card-border); box-shadow: none; border-radius: 20px; font-size: 15px; }
     .msg-assistant .msg-bubble { background: var(--surface); border-bottom-left-radius: 6px; }
     .msg-user .msg-bubble { background: var(--me-bg); color: var(--me-text); border-color: transparent; border-bottom-right-radius: 6px; }
-    .md .rp-action { color: var(--text-2); }
-    .md .rp-dialogue { color: var(--text); font-weight: 500; }
     .msg-user .md .rp-action { color: var(--me-soft); }
     .msg-user .md .rp-dialogue, .msg-user .md strong { color: var(--me-text); }
     .msg-user .md blockquote { color: var(--me-soft); border-color: var(--me-soft); background: rgba(255,255,255,0.1); }
@@ -638,33 +701,106 @@
     ===================================================================== */
     function renderMarkdown(raw) {
       if (!raw) return '';
-      let s = esc(raw);
-      // Code blocks
       const blocks = [];
-      s = s.replace(/```([\s\S]*?)```/g, (_, code) => {
-        blocks.push(`<pre><code>${code.replace(/^\w*\n/, '')}</code></pre>`);
+      const stash = (html) => {
+        blocks.push(html);
         return `@@BLOCK_${blocks.length - 1}@@`;
+      };
+
+      let s = esc(String(raw).replace(/\r\n?/g, '\n'));
+
+      // Fenced code boxes with language header & copy button
+      s = s.replace(/```([^\n`]*)\n([\s\S]*?)```/g, (_, lang, code) => {
+        const label = (lang || 'code').trim();
+        return stash(
+          `<div class="code-box"><div class="code-head"><span>${esc(label)}</span><button type="button" class="code-copy" data-copy-code>Copy</button></div><pre><code>${code.replace(/\n$/, '')}</code></pre></div>`
+        );
       });
-      // Inline code
-      s = s.replace(/`([^`\n]+)`/g, '<code>$1</code>');
-      // Bold
-      s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-      // Roleplay *actions*
-      s = s.replace(/(^|[^\*])\*([^*\n]+)\*/g, '$1<span class="rp-action">*$2*</span>');
-      // Roleplay "dialogue"
+
+      // Inline formatting
+      s = s.replace(/`([^`\n]+)`/g, (_, c) => stash(`<code>${c}</code>`));
+      s = s.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+      s = s.replace(/~~([^~\n]+)~~/g, '<del>$1</del>');
+      s = s.replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<span class="rp-action">*$2*</span>');
       s = s.replace(/(&quot;[^&]+?&quot;|“[^”]+”)/g, '<span class="rp-dialogue">$1</span>');
-      // Blockquotes
-      s = s.replace(/^&gt;\s?(.*)$/gm, '<blockquote>$1</blockquote>');
-      // Paragraphs
-      s = s.split(/\n{2,}/).map(p => {
-        p = p.trim();
-        if (!p) return '';
-        if (p.startsWith('@@BLOCK_') || p.startsWith('<blockquote>')) return p;
-        return `<p>${p.replace(/\n/g, '<br>')}</p>`;
-      }).join('');
-      s = s.replace(/@@BLOCK_(\d+)@@/g, (_, i) => blocks[i] || '');
-      return `<div class="md">${s}</div>`;
+      s = s.replace(/\(\(([^)\n]+)\)\)/g, '<span class="rp-ooc">(($1))</span>');
+
+      // Block-level pass
+      const lines = s.split('\n');
+      const out = [];
+      let listType = null;
+      let quoteLines = [];
+
+      const closeList = () => {
+        if (!listType) return;
+        out.push(`</${listType}>`);
+        listType = null;
+      };
+      const flushQuote = () => {
+        if (!quoteLines.length) return;
+        out.push(`<blockquote>${quoteLines.join('<br>')}</blockquote>`);
+        quoteLines = [];
+      };
+
+      for (const line of lines) {
+        const t = line.trim();
+
+        if (/^@@BLOCK_\d+@@$/.test(t)) {
+          closeList(); flushQuote();
+          out.push(t);
+          continue;
+        }
+        if (/^(-{3,}|\*{3,}|_{3,})$/.test(t)) {
+          closeList(); flushQuote();
+          out.push('<hr>');
+          continue;
+        }
+        const hMatch = t.match(/^(#{1,4})\s+(.+)$/);
+        if (hMatch) {
+          closeList(); flushQuote();
+          const lvl = hMatch[1].length;
+          out.push(`<h${lvl}>${hMatch[2]}</h${lvl}>`);
+          continue;
+        }
+        const qMatch = line.match(/^&gt;\s?(.*)$/);
+        if (qMatch) {
+          closeList();
+          quoteLines.push(qMatch[1]);
+          continue;
+        }
+        flushQuote();
+
+        const ulMatch = line.match(/^\s*[-*+]\s+(.+)$/);
+        const olMatch = line.match(/^\s*\d+[.)]\s+(.+)$/);
+        if (ulMatch || olMatch) {
+          const nextType = ulMatch ? 'ul' : 'ol';
+          if (listType && listType !== nextType) closeList();
+          if (!listType) { listType = nextType; out.push(`<${listType}>`); }
+          out.push(`<li>${(ulMatch || olMatch)[1]}</li>`);
+          continue;
+        }
+        closeList();
+
+        if (!t) out.push('');
+        else out.push(`<p>${line}</p>`);
+      }
+      closeList();
+      flushQuote();
+
+      const html = out.join('\n')
+        .replace(/(<\/p>\n<p>)/g, '<br>')
+        .replace(/\n{2,}/g, '\n')
+        .replace(/@@BLOCK_(\d+)@@/g, (_, i) => blocks[i] || '');
+
+      return `<div class="md">${html}</div>`;
     }
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-copy-code]');
+      if (!btn) return;
+      const code = btn.closest('.code-box')?.querySelector('pre code')?.textContent || '';
+      copyText(code);
+    });
 
     /* =====================================================================
        INDEXEDDB LAYER (rp_atelier_db)
@@ -726,6 +862,7 @@
     ===================================================================== */
     const state = {
       tab: 'chats',
+      settingsTab: 'theme',
       characters: [],
       chats: [],
       personas: [],
@@ -961,14 +1098,13 @@
             }
           }
         }
-        off += len + 4; // skip data + crc
+        off += len + 4;
         if (type === 'IEND') break;
       }
       throw new Error('No Tavern Card V2 "chara" chunk found in PNG.');
     }
 
     async function embedCharaInPNG(avatarDataUrl, cardObj) {
-      // Ensure we have a PNG buffer via canvas
       const img = new Image();
       const pngBlob = await new Promise((resolve, reject) => {
         const canvas = document.createElement('canvas');
@@ -993,7 +1129,6 @@
       });
       const buf = new Uint8Array(await pngBlob.arrayBuffer());
       const dv = new DataView(buf.buffer);
-      // Encode JSON -> UTF-8 -> base64
       const jsonBytes = strToBytes(JSON.stringify(cardObj));
       let bin = '';
       for (let i = 0; i < jsonBytes.length; i++) bin += String.fromCharCode(jsonBytes[i]);
@@ -1009,7 +1144,6 @@
       textChunk.set(chunkPayload, 4);
       tdv.setUint32(4 + chunkPayload.length, chunkCrc);
 
-      // Copy chunks, insert tEXt before IEND
       const parts = [buf.slice(0, 8)];
       let off = 8;
       while (off < buf.length) {
@@ -1132,7 +1266,6 @@
       };
     }
 
-    // Runs before the prompt is built; scripts add to personality / scenario
     async function runJanitorScripts(chat, char) {
       let personality = char.personality || '';
       let scenario = char.scenario || '';
@@ -1152,7 +1285,7 @@
     }
 
     /* =====================================================================
-       LOREBOOK ENGINE (Strict two-level: Lorebook > Entries)
+       LOREBOOK ENGINE
     ===================================================================== */
     function evaluateLorebooks(chat, char, persona, historyMessages) {
       const activated = [];
@@ -1161,33 +1294,25 @@
 
       for (const book of state.lorebooks) {
         if (!book.enabled) {
-          for (const e of (book.entries || [])) {
-            skipped.push({ bookName: book.name, title: e.title, reason: 'disabled (book off)' });
-          }
+          for (const e of (book.entries || [])) skipped.push({ bookName: book.name, title: e.title, reason: 'disabled (book off)' });
           continue;
         }
         const inScope = book.scope === 'global'
           || (book.scope === 'character' && (book.characterIds || []).includes(char?.id))
           || (book.scope === 'chat' && (book.chatIds || []).includes(chat?.id));
         if (!inScope) {
-          for (const e of (book.entries || [])) {
-            skipped.push({ bookName: book.name, title: e.title, reason: 'scope mismatch' });
-          }
+          for (const e of (book.entries || [])) skipped.push({ bookName: book.name, title: e.title, reason: 'scope mismatch' });
           continue;
         }
         const depth = Math.max(1, Number(book.scanDepth) || 6);
         const scanTextBase = historyMessages.slice(-depth).map(m => m.content).join('\n').toLowerCase();
 
         for (const e of (book.entries || [])) {
-          if (!e.enabled) {
-            skipped.push({ bookName: book.name, title: e.title, reason: 'disabled' });
-            continue;
-          }
+          if (!e.enabled) { skipped.push({ bookName: book.name, title: e.title, reason: 'disabled' }); continue; }
           candidates.push({ book, entry: e, scanTextBase });
         }
       }
 
-      // Sort by priority desc
       candidates.sort((a, b) => (Number(b.entry.priority) || 0) - (Number(a.entry.priority) || 0));
 
       const bookUsedTokens = {};
@@ -1206,49 +1331,30 @@
             : textToScan.includes(k);
           const hitPri = pri.find(has);
           const hitSec = sec.length === 0 || sec.some(has);
-          if (!hitPri || !hitSec) {
-            skipped.push({ bookName: book.name, title: entry.title, reason: 'no keyword match' });
-            continue;
-          }
+          if (!hitPri || !hitSec) { skipped.push({ bookName: book.name, title: entry.title, reason: 'no keyword match' }); continue; }
           matchedKw = hitPri;
         }
         const prob = clamp(Number(entry.probability ?? 100), 0, 100);
-        if (prob < 100 && Math.random() * 100 > prob) {
-          skipped.push({ bookName: book.name, title: entry.title, reason: `probability (${prob}%)` });
-          continue;
-        }
+        if (prob < 100 && Math.random() * 100 > prob) { skipped.push({ bookName: book.name, title: entry.title, reason: `probability (${prob}%)` }); continue; }
         const content = expandMacros(entry.content, char, persona);
         const tok = estimateTokens(content);
         const used = bookUsedTokens[book.id] || 0;
         const budget = Number(book.tokenBudget) || 600;
-        if (used + tok > budget) {
-          skipped.push({ bookName: book.name, title: entry.title, reason: `token budget (${used}+${tok}>${budget})` });
-          continue;
-        }
+        if (used + tok > budget) { skipped.push({ bookName: book.name, title: entry.title, reason: `token budget (${used}+${tok}>${budget})` }); continue; }
         bookUsedTokens[book.id] = used + tok;
         if (book.recursive) recursiveText += '\n' + content.toLowerCase();
-        activated.push({
-          bookName: book.name,
-          title: entry.title,
-          content,
-          matchedKeyword: matchedKw,
-          position: entry.position || 'after_char',
-          priority: entry.priority || 0,
-          tokens: tok
-        });
+        activated.push({ bookName: book.name, title: entry.title, content, matchedKeyword: matchedKw, position: entry.position || 'after_char', priority: entry.priority || 0, tokens: tok });
       }
       return { activated, skipped };
     }
 
     /* =====================================================================
        MEMORY SYSTEM
-       Memory is rebuilt from the changes stored on each reply (per swipe), so
-       retry, swipe, delete and branch undo themselves. Your own edits sit on top.
     ===================================================================== */
     const MEM_FIELDS = { time: 'Time', place: 'Place', mood: 'Mood', relationship: 'Relationship' };
-    const memQueue = {};   // chatId -> promise of the running analysis
-    const memBusy = {};    // chatId -> number of analyses waiting or running
-    const memError = {};   // chatId -> last error text
+    const memQueue = {};
+    const memBusy = {};
+    const memError = {};
 
     const memSettings = () => ({ enabled: true, providerId: '', model: '', budget: 500, ...(state.settings.memory || {}) });
     function ensureMem(chat) {
@@ -1288,7 +1394,7 @@
           } else if (cards.has(o.id)) {
             const c = cards.get(o.id);
             const ov = mem.overrides[o.id];
-            if (ov && (ov.pinned || ov.edited)) continue; // your edits win
+            if (ov && (ov.pinned || ov.edited)) continue;
             if (o.op === 'update') { c.text = o.text; if (o.hiddenFrom) c.hiddenFrom = o.hiddenFrom; }
             if (o.op === 'retire') c.status = 'retired';
           }
@@ -1299,7 +1405,6 @@
       for (const c of mem.manual) cards.set(c.id, { ...c, manual: true, order: cards.size });
       for (const [id, ov] of Object.entries(mem.overrides)) {
         if (ov.deleted) { cards.delete(id); continue; }
-        // Pinned or edited cards survive even if their source message is gone
         if (!cards.has(id) && (ov.pinned || ov.edited) && ov.snapshot) cards.set(id, { ...ov.snapshot, order: cards.size });
         const c = cards.get(id);
         if (!c) continue;
@@ -1341,22 +1446,13 @@
       return out.length ? `Memory (established facts, stay consistent with them):\n\n${out.join('\n\n')}` : '';
     }
 
-    /* ----- Analyzer ----- */
     const ANALYZER_PROMPT = `You are the memory keeper for a roleplay between {{user}} and {{char}}. You do not continue the story. Read the new exchange and report only what changed compared with the current memory.
 Reply with one JSON object and nothing else:
 {"state":{"time":"","place":"","mood":"","relationship":""},
 "add":[{"text":"","kind":"fact","keywords":[""],"hiddenFrom":[],"importance":2}],
-"update":[{"id":"","text":""}],   (add "hiddenFrom" only when who is in the dark changes)
+"update":[{"id":"","text":""}],
 "retire":[""],
-"event":""}
-Rules:
-- state: include only fields that changed. mood is how {{char}} feels now.
-- add: lasting things worth remembering later (facts about people, preferences, promises, plans, secrets, gifts, injuries, decisions). One short sentence each, using names. kind is "fact" or "promise" (a promise or plan not yet done). keywords: 2 to 5 words likely to come up when it matters. hiddenFrom: leave [] unless the text clearly shows this is a secret or that someone was absent; then name who does not know. Never list the person the fact is about. importance: 1 minor, 2 normal, 3 major.
-- update: an existing card that is now outdated or more detailed, by its id.
-- retire: ids of cards no longer true, or promises now done.
-- event: one short sentence on what happened, or "" if nothing notable.
-- Record only what the text shows. Never guess or invent. Do not repeat what memory already holds.
-- Write in the language of the roleplay.`;
+"event":""}`;
 
     function parseOps(raw, knownIds) {
       const s = String(raw).replace(/<think>[\s\S]*?<\/think>/gi, '');
@@ -1397,7 +1493,6 @@ Rules:
       const base = state.providers.find(p => p.id === cfg.providerId) || getActiveProvider(chat);
       const model = cfg.providerId ? (cfg.model || base?.models?.[0]) : (cfg.model || chat.model || base?.models?.[0]);
 
-      // Everything since the last analyzed reply (at most 4 messages)
       let start = idx - 1;
       while (start >= 0 && !msgOps(chat.messages[start])) start--;
       const exchange = chat.messages.slice(Math.max(start + 1, idx - 3), idx + 1)
@@ -1416,7 +1511,6 @@ Rules:
           { role: 'user', content: `Background on ${char.name}: ${expandMacros(intro, char, persona)}\n\nCurrent memory:\n${current}\n\nNew exchange:\n${exchange}` }
         ], { signal: ctrl.signal });
         const ops = parseOps(res.text, new Set(known.map(c => c.id)));
-        // Drop the result if the reply was changed or removed while we were working
         const live = state.chats.find(c => c.id === chatId);
         const m = live?.messages.find(x => x.id === msgId);
         if (!m || (m.swipes[swipe] || '') !== replyText) return;
@@ -1443,7 +1537,6 @@ Rules:
 
     const missedReplies = (chat) => chat.messages.filter(m => m.role === 'assistant' && m.providerName !== 'Opening Greeting' && !msgOps(m) && msgText(m).trim() && !(m.failed || {})[m.activeSwipe || 0]);
 
-    /* ----- Memory strip and memory box ----- */
     function refreshMemoryUI(chatId) {
       if (chatId !== state.activeChatId) return;
       renderMemStrip();
@@ -1608,7 +1701,6 @@ Rules:
       if (char.appearance) charParts.push(`Appearance: ${expandMacros(char.appearance, char, persona)}`);
       const personality = scripted ? scripted.personality : char.personality;
       const scenario = scripted ? scripted.scenario : char.scenario;
-      // What the scripts added, shown separately in the Prompt Viewer
       const added = (now, was) => now === (was || '') ? '' : (was && now.startsWith(was) ? now.slice(was.length) : now).trim();
       const scriptText = scripted
         ? expandMacros([added(scripted.personality, char.personality), added(scripted.scenario, char.scenario)].filter(Boolean).join('\n\n'), char, persona)
@@ -1620,7 +1712,6 @@ Rules:
 
       const personaText = persona.description ? `User persona (${persona.name}): ${expandMacros(persona.description, char, persona)}` : `User name: ${persona.name}`;
       const summaryText = chat.summary ? `Story summary so far:\n${expandMacros(chat.summary, char, persona)}` : '';
-
       const memoryText = buildMemoryBlock(chat, rawMsgs);
 
       const systemText = [sysParts.join('\n\n'), charParts.join('\n\n'), personaText, summaryText, memoryText].filter(Boolean).join('\n\n---\n\n');
@@ -1631,7 +1722,6 @@ Rules:
       const fixedTokens = estimateTokens(systemText);
       const crowded = fixedTokens > budget * 0.75;
 
-      // Trim oldest history to fit budget
       let trimmed = false;
       const keptHistory = [];
       let histTokens = 0;
@@ -1645,7 +1735,6 @@ Rules:
         keptHistory.unshift(rawMsgs[i]);
       }
 
-      // Inject depth_0 / depth_2 lore entries
       const finalMessages = [{ role: 'system', content: systemText }, ...keptHistory];
       const d2 = loreByPos('depth_2');
       if (d2 && finalMessages.length > 2) finalMessages.splice(finalMessages.length - 2, 0, { role: 'system', content: d2 });
@@ -1683,10 +1772,8 @@ Rules:
     ===================================================================== */
     const THINK_LEVELS = [['', 'Model default'], ['off', 'Off'], ['minimal', 'Minimal'], ['low', 'Low'], ['medium', 'Medium'], ['high', 'High'], ['xhigh', 'Extra high'], ['max', 'Max']];
     const thinkLabel = (v) => (THINK_LEVELS.find(l => l[0] === (v || '')) || THINK_LEVELS[0])[1];
-    // Thinking uses output tokens too, so leave extra room for it on top of Max Tokens
     const THINK_ROOM = { minimal: 1000, low: 2000, medium: 4000, high: 8000, xhigh: 16000, max: 24000 };
 
-    // Some models write their thinking inside the reply as <think>…</think>
     function splitThink(raw) {
       const open = raw.match(/^\s*<think(?:ing)?>/i);
       const close = raw.match(/<\/think(?:ing)?>/i);
@@ -1715,14 +1802,7 @@ Rules:
           headers['HTTP-Referer'] = location.origin || 'http://localhost';
           headers['X-Title'] = 'Atelier';
         }
-        body = {
-          model,
-          messages,
-          temperature: Number(provider.temperature ?? 0.85),
-          top_p: Number(provider.topP ?? 0.95),
-          max_tokens: maxOut,
-          stream
-        };
+        body = { model, messages, temperature: Number(provider.temperature ?? 0.85), top_p: Number(provider.topP ?? 0.95), max_tokens: maxOut, stream };
         if (level) {
           const effort = level === 'off' ? 'none' : level;
           if (provider.type === 'openrouter') body.reasoning = { effort };
@@ -1735,12 +1815,7 @@ Rules:
         headers['anthropic-dangerous-direct-browser-access'] = 'true';
         const sys = messages.filter(m => m.role === 'system').map(m => m.content).join('\n\n');
         const msgs = messages.filter(m => m.role !== 'system').map(m => ({ role: m.role === 'assistant' ? 'assistant' : 'user', content: m.content }));
-        body = {
-          model, system: sys, messages: msgs,
-          max_tokens: maxOut,
-          temperature: Number(provider.temperature ?? 0.85),
-          stream
-        };
+        body = { model, system: sys, messages: msgs, max_tokens: maxOut, temperature: Number(provider.temperature ?? 0.85), stream };
         if (level === 'off') body.thinking = { type: 'disabled' };
         else if (level) {
           delete body.temperature;
@@ -1759,11 +1834,7 @@ Rules:
         body = {
           systemInstruction: sys ? { parts: [{ text: sys }] } : undefined,
           contents,
-          generationConfig: {
-            temperature: Number(provider.temperature ?? 0.85),
-            topP: Number(provider.topP ?? 0.95),
-            maxOutputTokens: maxOut
-          }
+          generationConfig: { temperature: Number(provider.temperature ?? 0.85), topP: Number(provider.topP ?? 0.95), maxOutputTokens: maxOut }
         };
         const older = /gemini-2/i.test(model);
         if (level === 'off') body.generationConfig.thinkingConfig = older ? { thinkingBudget: 0 } : { thinkingLevel: 'minimal' };
@@ -2045,7 +2116,7 @@ Rules:
     }
 
     /* =====================================================================
-       TAB 2: CHARACTERS (JSON + TAVERN V2 JSON/PNG)
+       TAB 2: CHARACTERS
     ===================================================================== */
     function renderCharactersTab(vc) {
       const q = state.search.characters.toLowerCase();
@@ -2238,7 +2309,6 @@ Rules:
       };
     }
 
-    // Accepts Atelier books, Janitor entry lists, SillyTavern world info and Tavern character books
     function parseLorebookFile(json, fileName) {
       const fileTitle = fileName.replace(/\.json$/i, '').replace(/_+/g, ' ').trim() || 'Imported Lorebook';
       const isBook = (x) => x && typeof x === 'object' && x.entries && typeof x.entries === 'object';
@@ -2273,7 +2343,6 @@ Rules:
           enabled: e.enabled !== false && e.disable !== true,
           wholeWords: Boolean(e.wholeWords ?? e.matchWholeWords)
         }));
-        // Room for the always-on entries plus a few triggered ones
         const fixed = entries.filter(e => e.enabled && e.alwaysOn).reduce((n, e) => n + estimateTokens(e.content), 0);
         return {
           id: uid('book'),
@@ -2292,7 +2361,7 @@ Rules:
     }
 
     /* =====================================================================
-       TAB 3: LOREBOOKS (Two-level: Lorebook > Entries)
+       TAB 3: LOREBOOKS
     ===================================================================== */
     function renderLorebooksTab(vc) {
       const q = state.search.lorebooks.toLowerCase();
@@ -2576,7 +2645,7 @@ Rules:
     }
 
     /* =====================================================================
-       TAB 4: SCRIPTS (Sandboxed iframe + Test Console)
+       TAB 4: SCRIPTS
     ===================================================================== */
     function renderScriptsTab(vc) {
       const list = [...state.scripts].sort((a, b) => (a.order || 0) - (b.order || 0));
@@ -2717,87 +2786,129 @@ Rules:
     }
 
     /* =====================================================================
-       TAB 5: SETTINGS (Providers, Personas, Prompt, Backup/Restore)
+       TAB 5: SETTINGS (Tabbed top strip)
     ===================================================================== */
+    const SETTINGS_SECTIONS = [
+      { id: 'theme', label: 'Theme' },
+      { id: 'providers', label: 'Providers' },
+      { id: 'personas', label: 'Personas' },
+      { id: 'prompt', label: 'Prompt' },
+      { id: 'memory', label: 'Memory' },
+      { id: 'backup', label: 'Backup' }
+    ];
+
     function renderSettingsTab(vc) {
+      const active = SETTINGS_SECTIONS.some(s => s.id === state.settingsTab) ? state.settingsTab : 'theme';
+      let panelHTML = '';
+
+      if (active === 'theme') {
+        panelHTML = `
+          <div class="section-title" style="margin-top:0;">Appearance</div>
+          <div class="theme-row">${THEMES.map(th => `<button class="theme-opt" data-theme-pick="${th.id}" aria-pressed="${(state.settings.theme || 'midnight') === th.id}" style="--sw-bg:${th.bg};--sw-text:${th.text};--sw-accent:${th.accent};"><i></i>${th.name}</button>`).join('')}</div>
+          <p class="hint" style="margin-top:10px;">Changes apply immediately and persist across sessions.</p>
+        `;
+      } else if (active === 'providers') {
+        panelHTML = `
+          <div class="section-title" style="margin-top:0;">Providers <button class="btn btn-sm btn-primary" id="st-add-prov">+ Add</button></div>
+          ${state.providers.map(p => `
+            <div class="card">
+              <div class="card-row" style="justify-content:space-between;">
+                <div>
+                  <div class="card-title" style="font-size:18px;">${esc(p.name)}</div>
+                  <div class="card-meta">${esc(p.type)} · ${p.apiKey ? 'Key set' : 'No key'} · ${(p.models||[]).length} models ${state.settings.defaultProviderId===p.id?'· <span style="color:var(--accent)">Default</span>':''}</div>
+                </div>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-sm" data-edit-prov="${p.id}">Edit</button>
+                <button class="btn btn-sm" data-def-prov="${p.id}">Set Default</button>
+                <button class="btn btn-sm" data-dup-prov="${p.id}">Dup</button>
+                <button class="btn btn-sm btn-danger" data-del-prov="${p.id}">Del</button>
+              </div>
+            </div>`).join('')}
+        `;
+      } else if (active === 'personas') {
+        panelHTML = `
+          <div class="section-title" style="margin-top:0;">User Personas <button class="btn btn-sm btn-primary" id="st-add-per">+ Add</button></div>
+          ${state.personas.map(p => `
+            <div class="card">
+              <div class="card-row">
+                ${avatarEl(p.avatar, p.name, 'avatar-sm')}
+                <div style="flex:1;">
+                  <div class="card-title" style="font-size:18px;">${esc(p.name)} ${state.settings.defaultPersonaId===p.id?'<span class="pill pill-accent" style="margin-left:6px;">Active</span>':''}</div>
+                  <div class="card-meta">${esc((p.description||'').slice(0,70))}</div>
+                </div>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-sm" data-use-per="${p.id}">Set Active</button>
+                <button class="btn btn-sm" data-edit-per="${p.id}">Edit</button>
+                <button class="btn btn-sm btn-danger" data-del-per="${p.id}">Del</button>
+              </div>
+            </div>`).join('')}
+        `;
+      } else if (active === 'prompt') {
+        panelHTML = `
+          <div class="section-title" style="margin-top:0;">System Instructions</div>
+          <div class="card">
+            <div class="field"><label>Global System Prompt (supports {{char}} & {{user}})</label>
+              <textarea id="st-sys" style="min-height:130px;">${esc(state.settings.systemPrompt)}</textarea>
+            </div>
+            <div class="field" style="display:flex;align-items:center;justify-content:space-between;">
+              <span>Use Fallback Providers on Failure</span>
+              <label class="switch"><input type="checkbox" id="st-fb" ${state.settings.useFallback?'checked':''}><span class="switch-track"></span></label>
+            </div>
+            <button class="btn btn-primary btn-sm" id="st-save-sys">Save Instructions</button>
+          </div>
+        `;
+      } else if (active === 'memory') {
+        panelHTML = `
+          <div class="section-title" style="margin-top:0;">Memory</div>
+          <div class="card">
+            <div class="field" style="display:flex;align-items:center;justify-content:space-between;">
+              <span>Update memory after each reply</span>
+              <label class="switch"><input type="checkbox" id="st-mem-on" ${memSettings().enabled?'checked':''}><span class="switch-track"></span></label>
+            </div>
+            <div class="field"><label>Memory provider</label>
+              <select id="st-mem-prov"><option value="">Same as the chat</option>${state.providers.map(p => `<option value="${p.id}" ${memSettings().providerId===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select>
+            </div>
+            <div class="field"><label>Memory model (empty = default)</label><input id="st-mem-model" value="${esc(memSettings().model)}"></div>
+            <div class="field"><label>Token budget for memory cards</label><input type="number" id="st-mem-budget" value="${memSettings().budget}"></div>
+            <button class="btn btn-primary btn-sm" id="st-mem-save">Save Memory Settings</button>
+          </div>
+        `;
+      } else if (active === 'backup') {
+        panelHTML = `
+          <div class="section-title" style="margin-top:0;">Storage & Backup</div>
+          <div class="card">
+            <p class="hint" style="margin:0 0 12px;">All data lives locally in IndexedDB. API keys are strictly excluded from all exports.</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn btn-sm btn-primary" id="st-export-all">Export Full Backup</button>
+              <button class="btn btn-sm" id="st-import-all">Restore Backup</button>
+            </div>
+          </div>
+        `;
+      }
+
       vc.innerHTML = `
-        <div class="section-title" style="margin-top:0;">Theme</div>
-        <div class="theme-row">${THEMES.map(th => `<button class="theme-opt" data-theme-pick="${th.id}" aria-pressed="${(state.settings.theme || 'midnight') === th.id}" style="--sw-bg:${th.bg};--sw-text:${th.text};--sw-accent:${th.accent};"><i></i>${th.name}</button>`).join('')}</div>
-
-        <div class="section-title">Providers <button class="btn btn-sm btn-primary" id="st-add-prov">+ Add</button></div>
-        ${state.providers.map(p => `
-          <div class="card">
-            <div class="card-row" style="justify-content:space-between;">
-              <div>
-                <div class="card-title" style="font-size:18px;">${esc(p.name)}</div>
-                <div class="card-meta">${esc(p.type)} · ${p.apiKey ? 'Key set' : 'No key'} · ${(p.models||[]).length} models ${state.settings.defaultProviderId===p.id?'· <span style="color:var(--accent)">Default</span>':''}</div>
-              </div>
-            </div>
-            <div class="card-actions">
-              <button class="btn btn-sm" data-edit-prov="${p.id}">Edit</button>
-              <button class="btn btn-sm" data-def-prov="${p.id}">Set Default</button>
-              <button class="btn btn-sm" data-dup-prov="${p.id}">Dup</button>
-              <button class="btn btn-sm btn-danger" data-del-prov="${p.id}">Del</button>
-            </div>
-          </div>`).join('')}
-
-        <div class="section-title">User Personas <button class="btn btn-sm btn-primary" id="st-add-per">+ Add</button></div>
-        ${state.personas.map(p => `
-          <div class="card">
-            <div class="card-row">
-              ${avatarEl(p.avatar, p.name, 'avatar-sm')}
-              <div style="flex:1;">
-                <div class="card-title" style="font-size:18px;">${esc(p.name)} ${state.settings.defaultPersonaId===p.id?'<span class="pill pill-accent" style="margin-left:6px;">Active</span>':''}</div>
-                <div class="card-meta">${esc((p.description||'').slice(0,70))}</div>
-              </div>
-            </div>
-            <div class="card-actions">
-              <button class="btn btn-sm" data-use-per="${p.id}">Set Active</button>
-              <button class="btn btn-sm" data-edit-per="${p.id}">Edit</button>
-              <button class="btn btn-sm btn-danger" data-del-per="${p.id}">Del</button>
-            </div>
-          </div>`).join('')}
-
-        <div class="section-title">System Instructions</div>
-        <div class="card">
-          <div class="field"><label>Global System Prompt (supports {{char}} & {{user}})</label>
-            <textarea id="st-sys" style="min-height:110px;">${esc(state.settings.systemPrompt)}</textarea>
-          </div>
-          <div class="field" style="display:flex;align-items:center;justify-content:space-between;">
-            <span>Use Fallback Providers on Failure</span>
-            <label class="switch"><input type="checkbox" id="st-fb" ${state.settings.useFallback?'checked':''}><span class="switch-track"></span></label>
-          </div>
-          <button class="btn btn-primary btn-sm" id="st-save-sys">Save Instructions</button>
+        <div class="settings-tabs" role="tablist" aria-label="Settings sections">
+          ${SETTINGS_SECTIONS.map(s => `<button type="button" role="tab" class="settings-tab ${s.id === active ? 'active' : ''}" aria-selected="${s.id === active}" data-st-tab="${s.id}">${s.label}</button>`).join('')}
         </div>
-
-        <div class="section-title">Memory</div>
-        <div class="card">
-          <div class="field" style="display:flex;align-items:center;justify-content:space-between;">
-            <span>Update memory after each reply</span>
-            <label class="switch"><input type="checkbox" id="st-mem-on" ${memSettings().enabled?'checked':''}><span class="switch-track"></span></label>
-          </div>
-          <div class="field"><label>Memory provider</label>
-            <select id="st-mem-prov"><option value="">Same as the chat</option>${state.providers.map(p => `<option value="${p.id}" ${memSettings().providerId===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select>
-          </div>
-          <div class="field"><label>Memory model (empty = default)</label><input id="st-mem-model" value="${esc(memSettings().model)}"></div>
-          <div class="field"><label>Token budget for memory cards</label><input type="number" id="st-mem-budget" value="${memSettings().budget}"></div>
-          <button class="btn btn-primary btn-sm" id="st-mem-save">Save Memory Settings</button>
-        </div>
-
-        <div class="section-title">Storage & Backup</div>
-        <div class="card">
-          <p class="hint" style="margin:0 0 12px;">All data lives locally in IndexedDB. API keys are strictly excluded from all exports.</p>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button class="btn btn-sm btn-primary" id="st-export-all">Export Full Backup</button>
-            <button class="btn btn-sm" id="st-import-all">Restore Backup</button>
-          </div>
-        </div>
+        <div id="st-panel">${panelHTML}</div>
       `;
+
+      vc.querySelectorAll('[data-st-tab]').forEach(btn => {
+        btn.onclick = () => {
+          state.settingsTab = btn.dataset.stTab;
+          renderSettingsTab(vc);
+        };
+      });
+
       vc.querySelectorAll('[data-theme-pick]').forEach(b => b.onclick = async () => {
         state.settings.theme = b.dataset.themePick; applyTheme(); await saveSettings();
         vc.querySelectorAll('[data-theme-pick]').forEach(x => x.setAttribute('aria-pressed', x === b));
       });
-      vc.querySelector('#st-add-prov').onclick = () => openProviderEditor(null);
+
+      const addProv = vc.querySelector('#st-add-prov');
+      if (addProv) addProv.onclick = () => openProviderEditor(null);
       vc.querySelectorAll('[data-edit-prov]').forEach(b => b.onclick = () => openProviderEditor(state.providers.find(x => x.id === b.dataset.editProv)));
       vc.querySelectorAll('[data-def-prov]').forEach(b => b.onclick = async () => {
         const p = state.providers.find(x => x.id === b.dataset.defProv);
@@ -2818,7 +2929,8 @@ Rules:
         });
       });
 
-      vc.querySelector('#st-add-per').onclick = () => openPersonaEditor(null);
+      const addPer = vc.querySelector('#st-add-per');
+      if (addPer) addPer.onclick = () => openPersonaEditor(null);
       vc.querySelectorAll('[data-use-per]').forEach(b => b.onclick = async () => {
         state.settings.defaultPersonaId = b.dataset.usePer; await saveSettings(); toast('Active persona updated'); renderCurrentTab();
       });
@@ -2832,13 +2944,15 @@ Rules:
         });
       });
 
-      vc.querySelector('#st-save-sys').onclick = async () => {
+      const saveSys = vc.querySelector('#st-save-sys');
+      if (saveSys) saveSys.onclick = async () => {
         state.settings.systemPrompt = vc.querySelector('#st-sys').value;
         state.settings.useFallback = vc.querySelector('#st-fb').checked;
         await saveSettings(); toast('Instructions saved');
       };
 
-      vc.querySelector('#st-mem-save').onclick = async () => {
+      const saveMem = vc.querySelector('#st-mem-save');
+      if (saveMem) saveMem.onclick = async () => {
         state.settings.memory = {
           enabled: vc.querySelector('#st-mem-on').checked,
           providerId: vc.querySelector('#st-mem-prov').value,
@@ -2848,7 +2962,8 @@ Rules:
         await saveSettings(); toast('Memory settings saved');
       };
 
-      vc.querySelector('#st-export-all').onclick = async () => {
+      const expAll = vc.querySelector('#st-export-all');
+      if (expAll) expAll.onclick = async () => {
         const backup = stripApiKeys({
           exportedAt: new Date().toISOString(),
           characters: state.characters,
@@ -2863,7 +2978,8 @@ Rules:
         toast('Backup exported (API keys stripped)');
       };
 
-      vc.querySelector('#st-import-all').onclick = () => pickFile('.json', async (f) => {
+      const impAll = vc.querySelector('#st-import-all');
+      if (impAll) impAll.onclick = () => pickFile('.json', async (f) => {
         try {
           const data = JSON.parse(await f.text());
           for (const store of ['characters','chats','personas','lorebooks','scripts','providers']) {
@@ -3061,7 +3177,6 @@ Rules:
 
     const thoughtHTML = (text, live) => `<details class="think" ${live ? 'open' : ''}><summary>${live ? 'Thinking…' : 'Thoughts'}</summary><div class="think-body">${esc(text)}</div></details>`;
 
-    // Live thinking while a reply streams in; folds away once the reply starts
     function showThought(msgId, text, live) {
       const msg = document.querySelector(`[data-mid="${msgId}"]`);
       if (!msg || !text) return;
@@ -3166,7 +3281,6 @@ Rules:
         const next = body.querySelector('#em-txt').value;
         const changed = next !== m.swipes[sw];
         m.swipes[sw] = next;
-        // Re-read the exchange this message belongs to
         let reread = null;
         if (changed) {
           const at = chat.messages.indexOf(m);
@@ -3272,7 +3386,6 @@ Rules:
       });
     };
 
-    // Composer send / stop
     const chatInput = document.getElementById('chat-input');
     chatInput.addEventListener('input', () => {
       chatInput.style.height = 'auto';
@@ -3319,7 +3432,6 @@ Rules:
       const prov = getActiveProvider(chat);
       const model = chat.model || prov?.models?.[0] || 'gpt-4o-mini';
 
-      // Give a running memory update a few seconds to finish first
       setGenerating(true);
       state.abortCtrl = new AbortController();
       const abortCtrl = state.abortCtrl;
@@ -3348,7 +3460,7 @@ Rules:
       const built = assemblePrompt(chat, char, persona, prov, scripted);
       if (built.crowded) toast('Little room left for chat history. Raise Context Size in the provider settings.', 4500);
       else if (scripted.runs.some(r => !r.ok)) toast('A script had an error. Tap Inspect to see it.', 3500);
-      // Run sandboxed onBeforeSend scripts
+
       const scriptRuns = [...scripted.runs];
       let payload = { messages: built.messages };
       const activeScripts = scriptsFor(char).filter(s => !isJanitorScript(s.code));
@@ -3397,7 +3509,6 @@ Rules:
         finishReason = err.name === 'AbortError' ? 'aborted' : 'error';
       }
 
-      // Run sandboxed onAfterReceive scripts
       for (const s of activeScripts) {
         const before = finalText;
         const r = await runScriptInSandbox(s.code, 'onAfterReceive', finalText);
@@ -3410,14 +3521,12 @@ Rules:
       }
 
       targetMsg.swipes[swipeIdx] = finalText;
-      // Error notices are not part of the story
       targetMsg.failed = targetMsg.failed || {};
       targetMsg.failed[swipeIdx] = Boolean(errMsg) && finalText === `*${errMsg}*`;
       if (targetMsg.memOps) targetMsg.memOps[swipeIdx] = null;
       targetMsg.providerName = prov?.name || 'Unconfigured';
       targetMsg.model = model;
 
-      // Save Inspector record for this specific swipe
       const insp = {
         id: uid('insp'),
         createdAt: Date.now(),
@@ -3449,7 +3558,7 @@ Rules:
     }
 
     /* =====================================================================
-       INSPECTOR MODAL (Per Swipe)
+       INSPECTOR MODAL
     ===================================================================== */
     async function openInspector(inspId) {
       const rec = await idb.get('inspections', inspId);
@@ -3553,3 +3662,4 @@ Rules:
   </script>
 </body>
 </html>
+
