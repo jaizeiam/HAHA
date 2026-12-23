@@ -707,7 +707,9 @@
         const close = (q.match(/<\/(em|strong|del|mark)>/g) || []).length;
         return open === close ? `<span class="rp-dialogue">${q}</span>` : q;
       });
-      return s.replace(/\n/g, '<br>').replace(/\u0000(\d+)\u0000/g, (_, i) => kept[i]);
+      // A link label can hold its own placeholder (e.g. inline code), so restore recursively
+      const restore = (h) => h.replace(/\u0000(\d+)\u0000/g, (_, i) => restore(kept[i]));
+      return restore(s.replace(/\n/g, '<br>'));
     }
 
     const MD = {
